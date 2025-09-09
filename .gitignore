@@ -1,0 +1,5 @@
+.venv
+celerybeat-schedule.db
+dump.rdb
+extra.txt
+mailhog

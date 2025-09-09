@@ -1,0 +1,26 @@
+import os
+
+class Config:
+    SECRET_KEY = 'hello_world'
+    SECURITY_PASSWORD_SALT = os.getenv('SECURITY_PASSWORD_SALT', '2895')
+    SECURITY_PASSWORD_HASH = 'argon2'  
+    WTF_CSRF_ENABLED = False
+    SECURITY_TOKEN_AUTHENTICATION_HEADER = "Auth-Token"
+    SECURITY_TOKEN_AUTHENTICATION_KEY = "auth_token"
+    SECURITY_TOKEN_MAX_AGE = 3600
+    SECURITY_API_ENABLED = False 
+    SECURITY_LOGIN_WITHOUT_CONFIRMATION = True
+    SECURITY_REGISTERABLE = True 
+    SECURITY_CONFIRMABLE = False 
+    SECURITY_RECOVERABLE = True  
+    SECURITY_TRACKABLE = True
+    SECURITY_PASSWORD_SINGLE_HASH = False
+    CELERY_BROKER_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
+    CELERY_RESULT_BACKEND = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
+    MAIL_SERVER = 'localhost'
+    MAIL_PORT = 1025
+    MAIL_USERNAME = ''
+    MAIL_PASSWORD = ''
+    MAIL_USE_TLS = False
+    MAIL_USE_SSL = False
+    MAIL_DEFAULT_SENDER = 'noreply@example.com'
